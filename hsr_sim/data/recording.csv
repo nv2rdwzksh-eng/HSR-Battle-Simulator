@@ -1,0 +1,47 @@
+seconds,wave,actor,action,target,total,sp,gems,boss_percent
+12.75,1,archer,Clairvoyance,all,58243,6,33,
+14.25,1,dan,Terra Omnibus,archer,,6,33,
+16.00,1,left,Sweep the Left!,dan+sparkle+rin,,6,33,
+17.00,1,left,Performance Rehearsal,left,,6,33,
+19.75,1,right,Sweep the Left!,dan+sparkle+rin,,6,33,
+21.00,1,right,Sweep the Right!,archer+rin+sparkle,,6,33,
+25.75,1,dan,Aegis Vitae,left,1193,7,34,
+26.75,1,archer,Mind's Eye,left,35406,8,35,
+27.50,1,dragon,"Of Virtue, Forms Unfold",all,,8,35,
+33.00,1,dan,A Dragon's Zenith Knows No Rue,left,10233,8,35,
+35.00,1,archer,Mind's Eye,left,42041,9,36,
+40.75,1,rin,Second Magic Experiment,all,369129,2,0,
+45.50,1,sparkle,Dreamdiver,archer,,2,0,
+52.50,1,sparkle,The Hero with a Thousand Faces,all,,8,6,
+57.25,1,archer,Caladbolg II,left,174905,6,8,
+61.25,1,archer,Caladbolg II,right,285215,4,10,
+64.50,1,archer,Caladbolg II,left,389132,4,14,
+68.00,1,rin,Freeform Tohsaka Style,all,364801,8,18,
+77.00,1,archer,Unlimited Blade Works,right,540329,8,18,
+81.00,1,archer,Caladbolg II,left,420960,6,20,
+83.75,2,boss,Malignform Elytra,rin,,6,20,100
+85.25,2,boss,"Rend, Putrefy, Engorge",all,,6,20,100
+89.50,2,boss,Nemesis,archer,,6,20,100
+99.00,2,archer,Caladbolg II,inner_right,235470,4,22,100
+103.00,2,archer,Caladbolg II,inner_left,357299,2,24,100
+106.75,2,archer,Caladbolg II,outer_left,479127,2,28,100
+108.75,2,outer_left,Entomon Eulogy,all,107626,2,28,99
+111.75,2,archer,Caladbolg II,outer_right,515983,0,30,99
+113.00,2,outer_right,Entomon Eulogy,all,89651,0,30,98
+115.00,2,dragon,Enhanced Souldragon,inner_right,59619,0,30,97
+116.00,2,archer,Mind's Eye,inner_right,73279,1,31,97
+118.25,2,inner_left,Entomon Eulogy,all,67153,1,31,97
+126.75,2,dan,Aegis Vitae,boss,2135,2,32,96
+127.75,2,archer,Mind's Eye,boss,64570,3,33,95
+134.00,2,rin,An Gal Ta Ki Gal Se,boss,155659,4,46,92
+139.00,2,rin,Second Magic Experiment,all,605366,2,1,80
+139.75,2,boss,Gene Duplication ends,boss,,2,1,78
+141.50,2,inner_right,Entomon Eulogy,all,66575,2,1,77
+145.50,2,sparkle,Dreamdiver,archer,,2,1,77
+148.00,2,dragon,Enhanced Souldragon,boss,128381,2,1,74
+151.25,2,archer,Caladbolg II,boss,405733,0,3,66
+154.75,2,rin,Freeform Tohsaka Style,all,392055,4,7,58
+161.50,2,archer,Unlimited Blade Works,boss,1127038,4,7,34
+165.00,2,archer,Caladbolg II,boss,668133,2,9,20
+168.50,2,archer,Caladbolg II,boss,825573,2,13,3
+171.25,2,archer,Caladbolg II,boss,825573,0,15,0

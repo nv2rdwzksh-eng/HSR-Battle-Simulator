@@ -1,0 +1,24 @@
+{
+  "dan_basic": ["left", "boss"],
+  "dan_ult_after_dragon": 1,
+  "dan_ult_primary": "left",
+  "dragon_primary": "inner_right",
+  "sparkle_ult_before_chain": 1,
+  "rin_ult_after_dan_basic": 2,
+  "rin_ult_primary": "boss",
+  "nemesis": "archer",
+  "chains": [
+    {"skills": ["left", "right", "left", "left"], "ult_after": 3, "ultimate": "right"},
+    {"skills": ["inner_right", "inner_left", "outer_left", "outer_right"]},
+    {"skills": ["boss", "boss", "boss", "boss"], "ult_after": 1, "ultimate": "boss"}
+  ],
+  "outcomes": {
+    "rin_bounces": ["left", "right", "left", "right", "left", "right", "right", "left",
+                    "right", "left", "left", "right", "left", "right", "left", "right",
+                    "right", "left", "right"],
+    "rin_aoe_noncrit": {"right": [1]},
+    "rin_bounce_noncrit": [[8, 9, 15], [14, 16]],
+    "joint_noncrit": {"left": [], "right": [1, 3], "boss": []},
+    "dragon_physical_crits": [[4], [1, 2]]
+  }
+}

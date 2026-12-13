@@ -1,0 +1,474 @@
+{
+  "archer": {
+    "id": 1015,
+    "name": "Archer",
+    "enhanced": 0,
+    "level": 80,
+    "eidolon": 1,
+    "energy": 220,
+    "skills": {
+      "basic": 2,
+      "skill": 10,
+      "ultimate": 10,
+      "talent": 10
+    },
+    "base": {
+      "hp": 1164.24,
+      "atk": 620.928,
+      "def": 485.1,
+      "speed": 105,
+      "cr": 0.05,
+      "cd": 0.5
+    },
+    "traces": {
+      "quantum": 0.224,
+      "atk_pct": 0.18,
+      "cr": 0.067
+    },
+    "cone": {
+      "id": 23046,
+      "name": "The Hell Where Ideals Burn",
+      "level": 80,
+      "rank": 1,
+      "base": {
+        "hp": 952.56,
+        "atk": 582.12,
+        "def": 529.2
+      }
+    },
+    "relics": {
+      "head": {
+        "set": 122,
+        "level": 15,
+        "main": {
+          "hp": 705.6
+        },
+        "rolls": {
+          "hp_pct": [1, 2],
+          "atk_pct": [3, 4],
+          "cr": [2, 2],
+          "cd": [2, 0]
+        }
+      },
+      "hands": {
+        "set": 122,
+        "level": 15,
+        "main": {
+          "atk": 352.8
+        },
+        "rolls": {
+          "cr": [3, 4],
+          "cd": [2, 0],
+          "ehr": [2, 1],
+          "be": [1, 1]
+        }
+      },
+      "body": {
+        "set": 122,
+        "level": 15,
+        "main": {
+          "cr": 0.324
+        },
+        "rolls": {
+          "hp_pct": [4, 2],
+          "cd": [2, 0],
+          "ehr": [1, 0],
+          "be": [2, 2]
+        }
+      },
+      "feet": {
+        "set": 122,
+        "level": 15,
+        "main": {
+          "atk_pct": 0.432
+        },
+        "rolls": {
+          "def": [2, 3],
+          "cr": [4, 5],
+          "cd": [1, 2],
+          "ehr": [2, 2]
+        }
+      },
+      "sphere": {
+        "set": 324,
+        "level": 15,
+        "main": {
+          "quantum": 0.388803
+        },
+        "rolls": {
+          "atk": [1, 1],
+          "atk_pct": [3, 5],
+          "cd": [2, 3],
+          "ehr": [2, 2]
+        }
+      },
+      "rope": {
+        "set": 324,
+        "level": 15,
+        "main": {
+          "atk_pct": 0.432
+        },
+        "rolls": {
+          "hp": [1, 0],
+          "def": [1, 2],
+          "cr": [2, 2],
+          "cd": [4, 3]
+        }
+      }
+    }
+  },
+  "rin": {
+    "id": 1508,
+    "name": "Rin Tohsaka",
+    "enhanced": 0,
+    "level": 80,
+    "eidolon": 0,
+    "energy": 160,
+    "skills": {
+      "basic": 4,
+      "skill": 10,
+      "ultimate": 10,
+      "talent": 10
+    },
+    "base": {
+      "hp": 1047.816,
+      "atk": 698.544,
+      "def": 460.845,
+      "speed": 102,
+      "cr": 0.05,
+      "cd": 0.5
+    },
+    "traces": {
+      "cd": 0.373,
+      "atk_pct": 0.18,
+      "quantum": 0.08
+    },
+    "cone": {
+      "id": 23061,
+      "name": "Flickering Stars",
+      "level": 80,
+      "rank": 1,
+      "base": {
+        "hp": 846.72,
+        "atk": 635.04,
+        "def": 529.2
+      }
+    },
+    "relics": {
+      "head": {
+        "set": 122,
+        "level": 15,
+        "main": {
+          "hp": 705.6
+        },
+        "rolls": {
+          "atk": [2, 3],
+          "atk_pct": [2, 1],
+          "cr": [2, 3],
+          "be": [2, 2]
+        }
+      },
+      "hands": {
+        "set": 122,
+        "level": 15,
+        "main": {
+          "atk": 352.8
+        },
+        "rolls": {
+          "atk_pct": [4, 5],
+          "def_pct": [3, 4],
+          "cr": [1, 2],
+          "cd": [1, 1]
+        }
+      },
+      "body": {
+        "set": 122,
+        "level": 15,
+        "main": {
+          "cr": 0.324
+        },
+        "rolls": {
+          "atk": [2, 0],
+          "atk_pct": [2, 2],
+          "speed": [1, 2],
+          "res": [3, 4]
+        }
+      },
+      "feet": {
+        "set": 122,
+        "level": 15,
+        "main": {
+          "speed": 25.032
+        },
+        "rolls": {
+          "atk": [2, 2],
+          "def": [2, 3],
+          "hp_pct": [3, 2],
+          "cd": [2, 4]
+        }
+      },
+      "sphere": {
+        "set": 324,
+        "level": 15,
+        "main": {
+          "atk_pct": 0.432
+        },
+        "rolls": {
+          "atk": [2, 2],
+          "speed": [1, 0],
+          "cr": [3, 1],
+          "cd": [2, 1]
+        }
+      },
+      "rope": {
+        "set": 324,
+        "level": 15,
+        "main": {
+          "err": 0.194394
+        },
+        "rolls": {
+          "def": [1, 1],
+          "hp_pct": [2, 3],
+          "cr": [3, 4],
+          "cd": [2, 3]
+        }
+      }
+    }
+  },
+  "sparkle": {
+    "id": 1306,
+    "name": "Sparkle",
+    "enhanced": 1,
+    "level": 80,
+    "eidolon": 0,
+    "energy": 110,
+    "skills": {
+      "basic": 6,
+      "skill": 10,
+      "ultimate": 10,
+      "talent": 10
+    },
+    "base": {
+      "hp": 1397.088,
+      "atk": 523.908,
+      "def": 485.1,
+      "speed": 101,
+      "cr": 0.05,
+      "cd": 0.5
+    },
+    "traces": {
+      "hp_pct": 0.28,
+      "cd": 0.24,
+      "res": 0.1
+    },
+    "cone": {
+      "id": 21018,
+      "name": "Dance! Dance! Dance!",
+      "level": 80,
+      "rank": 5,
+      "base": {
+        "hp": 952.56,
+        "atk": 423.36,
+        "def": 396.9
+      }
+    },
+    "relics": {
+      "head": {
+        "set": 121,
+        "level": 15,
+        "main": {
+          "hp": 705.6
+        },
+        "rolls": {
+          "atk": [1, 2],
+          "hp_pct": [3, 5],
+          "atk_pct": [1, 2],
+          "cd": [3, 4]
+        }
+      },
+      "hands": {
+        "set": 121,
+        "level": 15,
+        "main": {
+          "atk": 352.8
+        },
+        "rolls": {
+          "hp": [3, 3],
+          "hp_pct": [1, 2],
+          "speed": [3, 1],
+          "cd": [2, 3]
+        }
+      },
+      "body": {
+        "set": 121,
+        "level": 15,
+        "main": {
+          "cd": 0.648
+        },
+        "rolls": {
+          "hp": [4, 3],
+          "def": [1, 0],
+          "ehr": [2, 2],
+          "res": [1, 0]
+        }
+      },
+      "feet": {
+        "set": 121,
+        "level": 15,
+        "main": {
+          "speed": 25.032
+        },
+        "rolls": {
+          "hp": [1, 2],
+          "def": [4, 6],
+          "cd": [2, 3],
+          "res": [2, 2]
+        }
+      },
+      "sphere": {
+        "set": 317,
+        "level": 15,
+        "main": {
+          "hp_pct": 0.432
+        },
+        "rolls": {
+          "speed": [3, 2],
+          "cd": [1, 2],
+          "ehr": [1, 2],
+          "res": [3, 2]
+        }
+      },
+      "rope": {
+        "set": 317,
+        "level": 15,
+        "main": {
+          "err": 0.194394
+        },
+        "rolls": {
+          "hp_pct": [1, 0],
+          "speed": [3, 3],
+          "cr": [2, 2],
+          "be": [2, 2]
+        }
+      }
+    }
+  },
+  "dan": {
+    "id": 1414,
+    "name": "Dan Heng • Permansor Terrae",
+    "enhanced": 0,
+    "level": 80,
+    "eidolon": 0,
+    "energy": 135,
+    "skills": {
+      "basic": 3,
+      "skill": 10,
+      "ultimate": 10,
+      "talent": 10
+    },
+    "base": {
+      "hp": 1047.816,
+      "atk": 582.12,
+      "def": 776.16,
+      "speed": 97,
+      "cr": 0.05,
+      "cd": 0.5
+    },
+    "traces": {
+      "atk_pct": 0.28,
+      "def_pct": 0.225,
+      "speed": 5
+    },
+    "cone": {
+      "id": 21053,
+      "name": "Journey, Forever Peaceful",
+      "level": 80,
+      "rank": 1,
+      "base": {
+        "hp": 1058.4,
+        "atk": 370.44,
+        "def": 529.2
+      }
+    },
+    "relics": {
+      "head": {
+        "set": 128,
+        "level": 15,
+        "main": {
+          "hp": 705.6
+        },
+        "rolls": {
+          "atk": [1, 0],
+          "hp_pct": [2, 3],
+          "atk_pct": [4, 7],
+          "speed": [1, 1]
+        }
+      },
+      "hands": {
+        "set": 128,
+        "level": 15,
+        "main": {
+          "atk": 352.8
+        },
+        "rolls": {
+          "atk_pct": [2, 3],
+          "speed": [2, 2],
+          "ehr": [2, 2],
+          "res": [2, 2]
+        }
+      },
+      "body": {
+        "set": 128,
+        "level": 15,
+        "main": {
+          "atk_pct": 0.432
+        },
+        "rolls": {
+          "speed": [3, 4],
+          "cr": [1, 1],
+          "cd": [2, 0],
+          "res": [3, 0]
+        }
+      },
+      "feet": {
+        "set": 128,
+        "level": 15,
+        "main": {
+          "speed": 25.032
+        },
+        "rolls": {
+          "atk": [3, 4],
+          "hp_pct": [3, 2],
+          "atk_pct": [1, 1],
+          "be": [1, 1]
+        }
+      },
+      "sphere": {
+        "set": 317,
+        "level": 15,
+        "main": {
+          "atk_pct": 0.432
+        },
+        "rolls": {
+          "hp": [3, 1],
+          "def": [2, 4],
+          "hp_pct": [1, 0],
+          "speed": [2, 3]
+        }
+      },
+      "rope": {
+        "set": 317,
+        "level": 15,
+        "main": {
+          "atk_pct": 0.432
+        },
+        "rolls": {
+          "hp": [3, 3],
+          "speed": [3, 3],
+          "cd": [1, 0],
+          "be": [2, 2]
+        }
+      }
+    }
+  }
+}

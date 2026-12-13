@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; media-src blob:">
+<title>Archer battle replay · Forgotten Hall XI</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #202931;
+  --quiet: #53616a;
+  --line: #d8dfe0;
+  --teal: #08635b;
+  --faint: #eff6f4;
+  --white: #fff;
+  --alert: #a03b22;
+  --soft: #f5f7f8;
+}
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  background: var(--white);
+  color: var(--ink);
+  font: 1rem/1.5 "Segoe UI", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+main { width: min(94%, 78rem); margin: 0 auto; padding: 2.7rem 0 4rem }
+p { margin: 0 0 .55rem }
+p:last-child { margin-bottom: 0 }
+[hidden], .alert:empty { display: none !important }
+.compact { display: none }
+header { display: flex; align-items: end; justify-content: space-between; gap: 1.3rem; flex-wrap: wrap }
+.kicker { color: var(--teal); font-size: .875rem; font-weight: 600; margin-bottom: .3rem }
+h1, h2, h3 { margin: 0; line-height: 1.2; text-wrap: balance }
+h1 { font-family: Georgia, serif; font-weight: 500; font-size: 3.4rem; font-size: clamp(2.2rem, 4.8vw, 3.4rem); line-height: 1.14; letter-spacing: -.035em }
+.result { text-align: right }
+.result strong { display: block; font-size: 1.3rem; letter-spacing: -.02em }
+.result span { color: var(--teal); font-size: .93rem }
+.fail span, .alert { color: var(--alert) }
+#issues { max-height: 10rem; overflow: auto; margin-top: 1rem; font-size: .93rem }
+summary, button, select, input, .upload, .check { cursor: pointer }
+summary::-webkit-details-marker { display: none }
+summary { list-style: none }
+summary:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible, .upload:focus-within {
+  outline: 3px solid #167e98;
+  outline-offset: 2px;
+}
+.metadata { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem 1rem; flex-wrap: wrap; margin: 1.15rem 0 1.75rem }
+.build { flex: 0 1 auto }
+.build + .build { margin-right: auto }
+.build[open] { min-width: 100% }
+.build summary, .upload {
+  color: var(--teal);
+  font-size: .94rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: .22rem;
+  width: fit-content;
+  padding: .4rem 0;
+}
+.upload { display: inline-flex; align-items: center; gap: .5rem; position: relative; white-space: nowrap }
+.upload input { position: absolute; inset: 0; opacity: 0; width: 100% }
+.upload svg { width: 1.25rem; height: 1.25rem; stroke: currentColor; fill: none; stroke-width: 1.6 }
+.build .panel { margin: .65rem 0 0; padding: 1.2rem 1.5rem }
+.build p { max-width: 90ch }
+.player { background: #182129; color: #fff; padding: .75rem; margin: -1rem 0 1.5rem; position: sticky; top: 0; z-index: 2 }
+.player video { display: block; max-height: 28vh; max-width: 100%; width: 100% }
+.player .tools { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-top: .6rem }
+.player p { margin: 0; font-size: .85rem }
+.player button { background: transparent; color: #fff; border-color: #8e9ea8 }
+@media (min-width: 85rem) {
+  body.attached main { width: calc(100% - 30rem); margin-left: 2rem }
+  .player { position: fixed; top: 3rem; right: 1.5rem; margin: 0; width: 25rem }
+}
+@media (max-width: 84.99rem) {
+  .attached .head { top: var(--video-height, 0px) }
+  .attached .event { scroll-margin-top: calc(4rem + var(--video-height, 0px)) }
+}
+.filters { display: flex; align-items: center; gap: .6rem 1.25rem; flex-wrap: wrap; font-size: .9rem }
+select, button {
+  font: inherit;
+  line-height: 1.25;
+  color: inherit;
+  background: var(--white);
+  border: 1px solid #aab6bc;
+  padding: .5rem .75rem;
+  border-radius: .3rem;
+  min-height: 2.5rem;
+}
+select { min-width: 9.5rem }
+button:hover, select:hover { border-color: var(--teal); color: var(--teal) }
+.check { display: flex; align-items: center; gap: .5rem; min-height: 2.5rem }
+input[type=checkbox] { width: 1rem; height: 1rem; margin: 0; accent-color: var(--teal) }
+#counter { margin-left: auto; color: var(--quiet) }
+.hint { margin: .65rem 0 1.1rem; color: var(--quiet); font-size: .88rem }
+.line {
+  display: grid;
+  grid-template-columns: 2.55rem 4.05rem 3.5rem minmax(6.8rem, 1.05fr) minmax(9rem, 2.2fr) minmax(6rem, 1.15fr) 5.35rem 5.35rem 1.85rem 2.55rem 3.15rem;
+  gap: .52rem;
+  text-align: right;
+  align-items: center;
+  padding: .72rem .75rem;
+  font-size: .92rem;
+}
+.no, .unit, .action, .target { text-align: left }
+.unit { padding-left: .5rem; font-weight: 600 }
+.action, .unit, .target { overflow-wrap: anywhere }
+.head {
+  background: var(--white);
+  color: var(--quiet);
+  font-size: .81rem;
+  font-weight: 600;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+section h2 { background: var(--faint); color: var(--teal); font-size: 1.02rem; padding: .85rem .75rem }
+h2 span { font-weight: 400; margin-left: .52rem; color: var(--quiet) }
+section + section { margin-top: 1.75rem }
+.event { border-bottom: 1px solid var(--line); scroll-margin-top: 4rem }
+.event[open] summary, .event summary:hover { background: var(--soft) }
+.event[open] .action, .event[open] .unit { color: var(--teal) }
+.event .no, .event .time, .event .target, .event .recorded { color: var(--quiet) }
+.event .damage { font-weight: 600 }
+.event .no { display: flex; align-items: center; gap: .68rem; font-size: .83rem }
+.event .no::before {
+  content: ""; width: .4rem; height: .4rem; transform: rotate(-45deg);
+  border-right: 1.6px solid currentColor; border-bottom: 1.6px solid currentColor;
+}
+.event[open] .no::before { transform: translateY(-.1rem) rotate(45deg) }
+.event[data-error="1"] summary { background: #fff1eb }
+.event[data-error="1"] .no, .event[data-error="1"] .damage { color: var(--alert) }
+.panel { background: var(--soft); padding: .25rem 1.5rem 1.25rem; max-width: 100%; color: var(--quiet); font-size: .9rem }
+.panel b, h3 { color: var(--ink) }
+.panel p { margin-top: .55rem }
+.evidence { margin-top: 1rem; padding-top: .25rem; border-top: 1px solid var(--line) }
+.evidence h3 { color: var(--teal) }
+.build h2, h3 { font-size: 1rem; font-weight: 600; margin: .7rem 0 }
+.states { display: grid; grid-template-columns: 1.2fr 1fr; gap: 1.5rem; margin: .5rem 0 1rem }
+.states > div { min-width: 0 }
+.scroll { overflow-x: auto; max-width: 100% }
+table { border-collapse: collapse; background: var(--white); font-size: .84rem; white-space: nowrap; width: 100%; color: var(--ink) }
+td, th { text-align: right; padding: .42rem .65rem; border-bottom: 1px solid var(--line) }
+th { color: var(--quiet); font-weight: 600 }
+td:first-child, th:first-child { text-align: left }
+#empty { padding: 3rem 1rem; text-align: center }
+#empty p { margin-bottom: 1rem }
+footer { color: var(--quiet); font-size: .87rem; margin-top: 1.5rem; max-width: 90ch }
+@media (min-width: 85rem) and (max-width: 99rem) {
+  .attached .line { grid-template-columns: 2.5rem 4rem 3.3rem 7rem minmax(7rem, 1fr) 5.2rem 5.2rem 1.7rem 2.45rem 3rem; gap: .42rem }
+  .attached .target { display: none }
+  .attached .panel .compact { display: block }
+}
+@media (max-width: 72rem) {
+  .line { grid-template-columns: 2.5rem 4rem 3.3rem 7rem minmax(7rem, 1fr) 5.2rem 5.2rem 1.7rem 2.45rem 3rem; gap: .42rem }
+  .target { display: none }
+  .panel .compact { display: block }
+}
+@media (max-width: 57rem) {
+  main { width: 94%; padding-top: 1.5rem }
+  .result { text-align: left }
+  .line { grid-template-columns: 2.2rem 3.75rem 6.8rem 1fr 5rem 1.6rem; font-size: .88rem; gap: .5rem; padding-inline: .5rem }
+  .av, .recorded, .gems, .hp { display: none }
+  .states { grid-template-columns: 1fr; gap: .25rem }
+  .panel, .build .panel { padding-inline: .85rem }
+  .metadata { margin: .5rem 0 1rem }
+  .filters { gap: .4rem .75rem }
+}
+@media (max-width: 39rem) {
+  main { width: calc(100% - 1.5rem) }
+  header { gap: .75rem }
+  .metadata { display: block }
+  .line { grid-template-columns: 2.1rem 3.6rem 1fr 4.75rem; grid-template-areas: "idx time unit dmg" "idx time action dmg"; gap: 0 .42rem; padding: .6rem .23rem }
+  .no { grid-area: idx }
+  .time { grid-area: time }
+  .unit { grid-area: unit; padding-left: 0 }
+  .action { grid-area: action; color: var(--quiet); font-size: .81rem }
+  .damage { grid-area: dmg }
+  .sp, .head .action { display: none }
+  select { flex: 1 0 42%; min-width: 0; max-width: 50% }
+  .check { min-width: 50% }
+  #counter { font-size: .84rem }
+  .hint { font-size: .84rem }
+  .panel, .build .panel { padding-inline: .55rem }
+  .event .no { gap: .5rem }
+}
+@media print {
+  main { width: 100% !important; margin: 0 !important; padding: 0 }
+  .filters, .upload, .player, .hint { display: none }
+  .head { position: static }
+  .event { break-inside: avoid }
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div>
+    <p class="kicker">Forgotten Hall XI · Survival of the Fittest · Node 1</p>
+    <h1>Archer battle replay</h1>
+  </div>
+  <div class="result {{STATUS}}">
+    <strong>{{RESULT}}</strong>
+    <span>{{COMPARISON}}</span>
+  </div>
+</header>
+<p id="issues" class="alert">{{ISSUES}}</p>
+<div class="metadata">
+  <details class="build">
+    <summary>Regular turn order</summary>
+    <div class="panel">
+      <h2>Turns in action order</h2>
+      {{TURNS}}
+      <p>Each turn starts when a unit’s action gauge reaches zero. The event range includes all attacks, Ultimates and effects that resolve before the next unit takes a turn.</p>
+    </div>
+  </details>
+  <details class="build">
+    <summary>Team stats and assumptions</summary>
+    <div class="panel">
+      <h2>Equipped stats before combat</h2>
+      {{STATS}}
+      <p><b>{{MODE}}.</b> The rotation uses the recorded targets and Ultimate timings.
+      The default run uses one compatible set of CRIT outcomes and bounce targets. Several combinations can give the same totals.</p>
+      <p>Dan Heng, Sparkle and Rin use their Techniques before Archer initiates combat.
+      The simulator applies these effects on entry. Wave two starts with fresh action gauges and carries forward party resources.</p>
+      <p>Video times point to visible outcomes. Action Value (AV) measures turn progress.
+      Extra attacks and Ultimates can share the same AV. SP, gems and boss HP show the state after the event.</p>
+    </div>
+  </details>
+  <label class="upload" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg>
+    Open local recording
+    <input id="file" type="file" accept="video/*" aria-label="Open local recording">
+  </label>
+</div>
+<div class="player" hidden>
+  <video controls playsinline preload="metadata" aria-label="Your local battle recording"></video>
+  <div class="tools"><p id="player-note" role="status">Open a row to seek to its timestamp.</p><button id="detach">Close</button></div>
+</div>
+<div class="filters" hidden>
+  <select id="wave" aria-label="Filter by wave">
+    <option value="">Both waves</option><option value="1">Wave 1</option><option value="2">Wave 2</option>
+  </select>
+  <select id="who" aria-label="Filter by actor"><option value="">All actors</option>{{OPTIONS}}</select>
+  <label class="check"><input type="checkbox" id="diff">Differences only</label>
+  <span id="counter" role="status">{{COUNT}} events</span>
+</div>
+<p class="hint">Open a row for hit calculations and the turn queue. A dash under Recorded means the game showed no separate Total DMG for that action.</p>
+<div class="line head" aria-hidden="true">
+  <span class="no">No.</span><span class="time">Video</span><span class="av">AV</span>
+  <span class="unit">Actor</span><span class="action">Action</span><span class="target">Target</span>
+  <span class="damage">Damage</span><span class="recorded">Recorded</span>
+  <span class="sp">SP</span><span class="gems">Gems</span><span class="hp">Boss</span>
+</div>
+{{ROWS}}
+<div id="empty" hidden><p>No events match these filters.</p><button id="reset">Clear filters</button></div>
+<footer>
+  Damage includes incoming attacks, Sting explosions and the Harbinger’s self-inflicted Break.
+  Each displayed total rounds down after adding all hits. The comparison uses only the recording’s Total DMG readouts.
+  The optional recording stays on this device.
+</footer>
+</main>
+<script>
+const get = selector => document.querySelector(selector);
+const rows = [...document.querySelectorAll('.event')];
+const groups = [...document.querySelectorAll('[data-group]')];
+const wave = get('#wave'), who = get('#who'), diff = get('#diff');
+function filter() {
+  let count = 0;
+  for (const row of rows) {
+    const d = row.dataset;
+    row.hidden = Boolean((wave.value && wave.value !== d.wave) || (who.value && who.value !== d.who) ||
+      (diff.checked && d.error !== '1'));
+    if (!row.hidden) count++;
+  }
+  for (const group of groups) group.hidden = !group.querySelector('.event:not([hidden])');
+  get('#counter').textContent = count + ' of ' + rows.length + ' events';
+  get('#empty p').textContent = diff.checked ? 'No differences in the selected events.' : 'No events match these filters.';
+  get('#empty').hidden = count !== 0;
+  get('.head').hidden = count === 0;
+}
+for (const control of [wave, who, diff]) control.addEventListener('change', filter);
+get('#reset').onclick = () => {
+  wave.value = who.value = '';
+  diff.checked = false;
+  filter();
+  wave.focus();
+};
+get('.filters').hidden = false;
+filter();
+
+const video = get('video'), file = get('#file'), player = get('.player'), note = get('#player-note');
+let url, current;
+new ResizeObserver(() => {
+  document.body.style.setProperty('--video-height', player.offsetHeight + 'px');
+}).observe(player);
+function seek(row) {
+  if (!url || !row || !row.dataset.time || video.readyState < 1) return;
+  const seconds = Number(row.dataset.time);
+  if (seconds > video.duration) {
+    note.textContent = 'This recording ends before the selected action.';
+    return;
+  }
+  video.pause();
+  video.currentTime = seconds;
+  note.textContent = row.querySelector('.time').textContent + ' · ' + row.querySelector('.action').textContent;
+  if (getComputedStyle(player).position !== 'fixed') row.scrollIntoView({block: 'start'});
+}
+for (const row of rows) {
+  row.addEventListener('toggle', () => {
+    if (row.open) {
+      current = row;
+      seek(row);
+    } else if (current === row) current = null;
+  });
+}
+file.onchange = () => {
+  if (!file.files.length) return;
+  if (url) URL.revokeObjectURL(url);
+  url = URL.createObjectURL(file.files[0]);
+  note.textContent = 'Open a row to seek to its timestamp.';
+  video.src = url;
+  player.hidden = false;
+  document.body.classList.add('attached');
+  file.value = '';
+};
+video.onloadedmetadata = () => seek(current);
+video.onerror = () => { if (url) note.textContent = 'This browser could not play the selected video.'; };
+get('#detach').onclick = () => {
+  video.pause();
+  video.removeAttribute('src');
+  video.load();
+  URL.revokeObjectURL(url);
+  url = undefined;
+  player.hidden = true;
+  document.body.classList.remove('attached');
+  file.focus();
+};
+get('.upload').hidden = false;
+</script>
+</body>
+</html>

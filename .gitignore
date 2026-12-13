@@ -1,0 +1,9 @@
+# Local analysis, game capture and generated reports
+/work/
+/Archer-Battle-Recording.mp4
+/reports/
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
